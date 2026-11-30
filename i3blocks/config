@@ -14,9 +14,17 @@ signal=11
 
 # nerd font icon (+ current server); hidden when discord isn't running;
 # event-driven: reprints when the discord window title changes;
-# click focuses the discord window
+# left click focuses the discord window, right click offers to fully quit it
 [discord]
 command=bash ~/.config/i3blocks/discord.sh
+interval=persist
+
+# nerd font icon (+ the game being played, or "Steam" while its window is
+# open); hidden when steam isn't running; event-driven: reprints when a steam
+# or game window opens or closes; left click focuses / reopens the steam
+# window, right click offers to fully quit it
+[steam]
+command=bash ~/.config/i3blocks/steam.sh
 interval=persist
 
 # nerd font icon tinted by battery level (+ connected device name);

@@ -32,10 +32,10 @@ if [ "${1:-}" != refresh ] || [ ! -f "$current" ]; then
   fi
   img=${images[RANDOM % ${#images[@]}]}
 
-  # Every wallpaper at the same square size (that of contradictions_collapse):
-  # scaled to cover it, then centre-cropped
+  # Every wallpaper at the same square size (600x600, a whole number of the
+  # shader's 12px cells): scaled to cover it, then centre-cropped
   ffmpeg -nostdin -loglevel error -y -i "$img" \
-    -vf 'scale=500:500:force_original_aspect_ratio=increase:flags=lanczos,crop=500:500' \
+    -vf 'scale=600:600:force_original_aspect_ratio=increase:flags=lanczos,crop=600:600' \
     -frames:v 1 "$cache/source.png"
 
   # Two seconds of the still image as video. mpv loops it on the lock screen,

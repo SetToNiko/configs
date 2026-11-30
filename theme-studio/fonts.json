@@ -3,7 +3,7 @@
   "presets": {
     "JetBrains Mono": {
       "monospace": {
-        "family": "JetBrainsMono Nerd Font Mono"
+        "family": "GeistMono Nerd Font Mono"
       },
       "proportional": {
         "family": "JetBrainsMono Nerd Font Propo"
@@ -32,6 +32,17 @@
       },
       "icons": {
         "family": "DejaVu Sans"
+      }
+    },
+    "Ayu": {
+      "monospace": {
+        "family": "JetBrainsMono Nerd Font"
+      },
+      "proportional": {
+        "family": "JetBrainsMono Nerd Font"
+      },
+      "icons": {
+        "family": "JetBrainsMono Nerd Font"
       }
     }
   }

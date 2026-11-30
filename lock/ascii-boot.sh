@@ -1,19 +1,24 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Prepare the next boot's animation from the current desktop: the ASCII still
-# that the shutdown dissolve breaks apart is put back together, character by
-# character, while the machine boots (Plymouth, see modules/ascii-boot.nix),
-# then stays up as the LightDM greeter's background.
+# Prepare the next boot's animation from the current desktop: the shutdown
+# dissolve played backwards, so the ASCII still it breaks apart pops back
+# together in the same stuttering bursts while the machine boots (Plymouth, see
+# modules/ascii-boot.nix), then stays up as the LightDM greeter's background.
+# The burst timing comes from the R_ settings in ascii.glsl.
 # ascii-power runs this during the dissolve; run it by hand to refresh the
-# frames after changing the settings below.
+# frames after changing the settings below or in ascii.glsl.
 # Packaged by home/base.nix as `ascii-boot`.
 
-seconds=4.5   # until the whole image is shown; Plymouth has ~5 s after switch-root
-fade=0.8      # seconds each character takes to fade in
-fps=12        # keep in step with FPS in modules/ascii-boot.script
+# Same length as the dissolve: ascii-power exports it, and 4.0 matches its
+# default when run by hand. Plymouth has ~5 s after switch-root.
+seconds=${LOCK_DISSOLVE:-4.0}
+fps=25   # keep in step with FPS in modules/ascii-boot.script; high enough for
+         # the 0.12 s bursts and 0.06 s pops to show
 
-still="${XDG_CACHE_HOME:-$HOME/.cache}/lock/still.png"
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/lock"
+still="$cache/still.png"
+shader="$HOME/dotfiles-nixos/configs/lock/ascii.glsl"
 out=/var/lib/ascii-boot   # created by modules/ascii-boot.nix, readable by plymouth and lightdm
 
 [ -s "$still" ] || { echo "no ASCII still at $still (run wallpaper-rotate)" >&2; exit 1; }
@@ -29,4 +34,5 @@ screen=$(xrandr --listactivemonitors 2>/dev/null |
 [ -n "$screen" ] || screen=2560x1600
 
 exec python3 -I "$HOME/dotfiles-nixos/configs/lock/ascii-boot.py" "$still" "$out" \
-  --seconds "$seconds" --fade "$fade" --fps "$fps" --bg "$bg" --screen "$screen"
+  --shader "$shader" --source "$cache/source.png" \
+  --seconds "$seconds" --fps "$fps" --bg "$bg" --screen "$screen"

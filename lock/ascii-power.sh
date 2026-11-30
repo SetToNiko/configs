@@ -7,7 +7,7 @@ set -euo pipefail
 # xsecurelock covers every monitor and runs lock-saver in dissolve mode (see
 # lock-saver.sh and the DISSOLVE part of ascii.glsl); once the dissolve has
 # played, systemd takes over and Plymouth keeps the screen blank until power-off.
-# Meanwhile ascii-boot renders the same image fading back in, for the next boot.
+# Meanwhile ascii-boot renders the same dissolve played backwards, for the next boot.
 # Packaged by home/base.nix as `ascii-power`.
 
 seconds=4.0   # dissolve length; keep a decimal point (the shader needs a float)

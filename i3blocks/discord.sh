@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # i3blocks discord (interval=persist): nerd font icon plus the server
 # currently open ("@name" in a DM). Prints an empty line when Discord isn't
-# running so the block is hidden. Click focuses the Discord window (reopens
-# it if closed).
+# running so the block is hidden. Left click focuses the Discord window
+# (reopens it if closed); right click opens a menu to fully quit Discord.
 #
 # Stays running and reprints whenever i3 reports that the Discord window
 # changed title, opened or closed, so the block never polls for the name.
@@ -52,11 +52,38 @@ click() {
   fi
 }
 
+# Exact process names, so nothing that merely mentions Discord gets killed
+# (the kernel truncates the nix build's ".Discord-wrapped" to 15 characters)
+procs='(\.Discord-wrappe|Discord)'
+
+# Right click. Asks first, then stops every Discord process: politely, and
+# forcefully after 3s. Prints "evt" so the block hides right away.
+quit_menu() {
+  local choice i
+  running || return
+  choice=$(printf 'Quit Discord\n' | rofi -dmenu -i -no-custom -p Discord) || return
+  [ "$choice" = "Quit Discord" ] || return
+  pkill -x "$procs"
+  for ((i = 0; i < 30; i++)); do
+    pgrep -x "$procs" >/dev/null || break
+    sleep 0.1
+  done
+  pkill -KILL -x "$procs"
+  echo evt
+}
+
 # One stream of "evt" (the Discord window changed) and "click N" (i3blocks
-# writes the mouse button to our stdin) lines.
+# writes the mouse button to our stdin) lines. The quit menu runs on the side
+# so the block keeps updating while it is open.
 exec 3<&0
 events() {
-  while read -r b <&3; do echo "click $b"; done &
+  while read -r b <&3; do
+    if [ "$b" = 3 ]; then
+      quit_menu </dev/null &
+    else
+      echo "click $b"
+    fi
+  done &
   local reader=$!
   i3-msg -t subscribe -m '["window"]' 2>/dev/null |
     jq --unbuffered -r 'select(.container.window_properties.class == "discord"

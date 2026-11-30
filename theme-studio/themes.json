@@ -11,12 +11,21 @@
       }
     },
     "salmon": {
-      "palette": "Noctis Minimus",
+      "palette": "Noctis Sereno",
       "fonts": "JetBrains Mono",
       "sizes": {
         "monospace": 14,
         "proportional": 8,
         "icons": 8
+      }
+    },
+    "Ayu": {
+      "palette": "Ayu Mirage",
+      "fonts": "Ayu",
+      "sizes": {
+        "monospace": 14,
+        "proportional": 11,
+        "icons": 11
       }
     }
   }
