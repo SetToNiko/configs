@@ -41,6 +41,13 @@ local function yazi_sidebar(path)
 			open_file_in_vertical_split = "s",
 			open_file_in_horizontal_split = "S",
 		},
+		-- registered inside yazi (normal mode only), so they don't fire while typing in an input
+		future_features = {
+			yazi_plugin_keymaps = {
+				open_file_in_vertical_split = "s",
+				open_file_in_horizontal_split = "S",
+			},
+		},
 		hooks = {
 			before_opening_window = function(opts)
 				opts.row = 0
